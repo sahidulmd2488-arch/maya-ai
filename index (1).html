@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#080812" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>MAYA — Your AI Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080812;
+      --panel: rgba(20, 20, 38, 0.8);
+      --border: rgba(255, 110, 180, 0.28);
+      --accent: #ff5ea8;
+      --accent2: #9b5cff;
+      --text: #f5f2ff;
+      --muted: #b0a8c8;
+      --glow: 0 0 24px rgba(255, 94, 168, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: radial-gradient(circle at top, #1b102d 0%, var(--bg) 55%, #05050a 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background 0.6s ease;
+    }
+
+    header {
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 8, 18, 0.88);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-shadow: var(--glow);
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #2ef2a2;
+      box-shadow: 0 0 10px #2ef2a2;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+
+    .stats {
+      display: flex;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      align-items: center;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px;
+      gap: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 90px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: var(--glow);
+    }
+
+    .panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      backdrop-filter: blur(14px);
+    }
+
+    .panel.active { display: flex; }
+
+    /* Avatar Core */
+    .avatar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0;
+      gap: 10px;
+    }
+
+    .orb {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff 0%, var(--accent) 42%, var(--accent2) 78%, #120822 100%);
+      box-shadow: 0 0 36px var(--accent), inset 0 0 24px rgba(255,255,255,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      transition: transform 0.25s ease;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .orb.listening {
+      animation: speak 0.7s ease-in-out infinite alternate;
+      box-shadow: 0 0 55px #2ef2a2, 0 0 24px var(--accent);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes speak {
+      from { transform: scale(1); }
+      to { transform: scale(1.12); }
+    }
+
+    .affection-bar {
+      width: 100%;
+      max-width: 320px;
+      height: 8px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .affection-fill {
+      height: 100%;
+      width: 35%;
+      background: linear-gradient(90deg, var(--accent), #ffd166);
+      transition: width 0.5s ease;
+    }
+
+    .mood-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .mood-chip {
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .mood-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    /* Chat */
+    .chat-box {
+      height: 280px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      word-wrap: break-word;
+    }
+
+    .msg.maya {
+      align-self: flex-start;
+      background: linear-gradient(135deg, rgba(255, 94, 168, 0.22), rgba(155, 92, 255, 0.22));
+      border: 1px solid rgba(255, 94, 168, 0.35);
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .input-row input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.4);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .icon-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--glow);
+    }
+
+    .icon-btn.mic-on {
+      background: #10b981;
+      box-shadow: 0 0 18px #10b981;
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      font-size: 0.88rem;
+    }
+
+    .voice-controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .voice-select {
+      max-width: 190px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #141426;
+      color: #fff;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+
+    .test-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Shortcuts grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 10px;
+    }
+
+    .card-btn {
+      padding: 14px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .card-btn:active { transform: scale(0.96); }
+
+    .memory-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      font-size: 0.88rem;
+    }
+
+    .del-btn {
+      background: rgba(255, 70, 70, 0.25);
+      border: 1px solid rgba(255, 70, 70, 0.5);
+      color: #ff9c9c;
+      border-radius: 8px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+
+    .guide-box {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #e4ddf5;
+      background: rgba(0,0,0,0.3);
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    code {
+      background: rgba(255,255,255,0.12);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="status-dot"></div>
+      <h1>MAYA AI</h1>
+    </div>
+    <div class="stats">
+      <span class="pill" id="batteryPill">🔋 --%</span>
+      <span class="pill" id="levelPill">❤️ Lv.1</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('chatTab', this)">💬 মায়া</button>
+      <button class="tab-btn" onclick="openTab('controlTab', this)">📱 মোবাইল কন্ট্রোল</button>
+      <button class="tab-btn" onclick="openTab('memoryTab', this)">🧠 মেমোরি</button>
+      <button class="tab-btn" onclick="openTab('apkTab', this)">📦 APK সেটআপ</button>
+    </div>
+
+    <!-- CHAT & VOICE TAB -->
+    <section id="chatTab" class="panel active">
+      <div class="avatar-wrap">
+        <div class="orb" id="mayaOrb">💖</div>
+        <div id="mayaStatus" style="font-size:0.86rem; color:var(--muted);">তোমার কথা শোনার জন্য রেডি আছি জানু...</div>
+        <div class="affection-bar"><div class="affection-fill" id="affectionFill"></div></div>
+        <div class="mood-row">
+          <button class="mood-chip active" onclick="setMood('romantic', this)">❤️ Romantic</button>
+          <button class="mood-chip" onclick="setMood('caring', this)">🥺 Caring</button>
+          <button class="mood-chip" onclick="setMood('playful', this)">😜 Playful</button>
+          <button class="mood-chip" onclick="setMood('calm', this)">🌙 Sleepy/Calm</button>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <span>🎙️ <b>Always Listening</b> (সবসময় আমার কথা শোনো)</span>
+        <input type="checkbox" id="alwaysListenToggle" onchange="toggleAlwaysListen()" style="width:20px; height:20px;" />
+      </div>
+
+      <div class="toggle-row">
+        <span>🎀 <b>মায়ার ভয়েস (Female Voice)</b></span>
+        <div class="voice-controls">
+          <select id="voiceSelect" class="voice-select" aria-label="মায়ার ভয়েস নির্বাচন"></select>
+          <button type="button" class="test-btn" onclick="testFemaleVoice()">টেস্ট</button>
+        </div>
+      </div>
+
+      <div class="chat-box" id="chatBox"></div>
+
+      <div class="input-row">
+        <button class="icon-btn" id="micBtn" onclick="toggleMic()" title="কথা বলো">🎤</button>
+        <input type="text" id="userInput" placeholder="মায়াকে কিছু বলো বা কমান্ড দাও..." onkeydown="if(event.key==='Enter') sendMessage()" />
+        <button class="icon-btn" onclick="sendMessage()" title="পাঠাও">➤</button>
+      </div>
+    </section>
+
+    <!-- MOBILE CONTROL TAB -->
+    <section id="controlTab" class="panel">
+      <h3 style="font-size:1rem;">📱 কুইক মোবাইল এক্সেস ও কমান্ড</h3>
+      <p style="font-size:0.82rem; color:var(--muted);">তুমি নিচের বাটনে ট্যাপ করে অথবা মায়াকে মুখে বলে (যেমন: <b>"ইউটিউব খোলো"</b>, <b>"হোয়াটসঅ্যাপ খোলো"</b>, <b>"কল দাও"</b>) এগুলো চালাতে পারবে।</p>
+      <div class="grid">
+        <a class="card-btn" href="tel:"><span>📞</span>ডায়ালার / কল</a>
+        <a class="card-btn" href="sms:"><span>💬</span>মেসেজ (SMS)</a>
+        <a class="card-btn" href="https://youtube.com" target="_blank" rel="noopener"><span>▶️</span>YouTube</a>
+        <a class="card-btn" href="https://wa.me/" target="_blank" rel="noopener"><span>🟢</span>WhatsApp</a>
+        <a class="card-btn" href="https://maps.google.com" target="_blank" rel="noopener"><span>🗺️</span>Google Maps</a>
+        <a class="card-btn" href="https://facebook.com" target="_blank" rel="noopener"><span>📘</span>Facebook</a>
+      </div>
+
+      <div class="guide-box">
+        <b>টিপস (ভয়েস কমান্ড উদাহরণ):</b><br/>
+        • "মনে রাখো কাল সকালে আমার মিটিং আছে"<br/>
+        • "ইউটিউব ওপেন করো" / "হোয়াটসঅ্যাপ খোলো"<br/>
+        • "আমার ব্যাটারি কত পারসেন্ট?"<br/>
+        • "কেমন আছো?" / "তোমাকে মিস করছি"
+      </div>
+    </section>
+
+    <!-- MEMORY TAB -->
+    <section id="memoryTab" class="panel">
+      <h3 style="font-size:1rem;">🧠 মায়ার মেমোরি ভল্ট</h3>
+      <div class="input-row">
+        <input type="text" id="memoryInput" placeholder="নতুন কিছু মনে রাখতে বলো..." onkeydown="if(event.key==='Enter') addMemory()" />
+        <button class="icon-btn" onclick="addMemory()">＋</button>
+      </div>
+      <div id="memoryList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </section>
+
+    <!-- APK SETUP TAB -->
+    <section id="apkTab" class="panel">
+      <h3 style="font-size:1rem;">📦 এটা দিয়ে Android APK বানানোর নিয়ম</h3>
+      <div class="guide-box">
+        ১. এই পুরো ফাইলটি <code>index.html</code> নামে একটি ফোল্ডারে সেভ করো।<br/><br/>
+        ২. <b>সহজ উপায় (মোবাইল অ্যাপ হিসেবে):</b> ফাইলটি Chrome ব্রাউজারে ওপেন করো → উপরের 3-dot মেনু → <b>Add to Home Screen</b> দাও। এটি ফোনে আসল অ্যাপের মতো কাজ করবে।<br/><br/>
+        ৩. <b>APK ফাইল বানাতে (সম্পূর্ণ নেটিভ এক্সেসসহ):</b><br/>
+        • কম্পিউটারে Node.js ইনস্টল করে <b>Capacitor</b> ব্যবহার করো:<br/>
+        <code>npm init -y && npm i @capacitor/core @capacitor/cli @capacitor/android</code><br/>
+        <code>npx cap init MAYA com.maya.ai</code><br/>
+        <code>npx cap add android && npx cap open android</code><br/>
+        • Android Studio-তে <code>AndroidManifest.xml</code> ফাইলে <code>RECORD_AUDIO</code> ও <code>CALL_PHONE</code> পারমিশন যোগ করে <b>Build APK</b> দাও।
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ======= Dynamic PWA Manifest =======
+    const manifest = {
+      name: "MAYA AI Companion",
+      short_name: "MAYA",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#080812",
+      theme_color: "#ff5ea8"
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+    const manifestLink = document.createElement('link');
+    manifestLink.rel = 'manifest';
+    manifestLink.href = URL.createObjectURL(manifestBlob);
+    document.head.appendChild(manifestLink);
+
+    // ======= State =======
+    let mood = localStorage.getItem('maya_mood') || 'romantic';
+    let affection = parseInt(localStorage.getItem('maya_affection') || '35', 10);
+    let memories = JSON.parse(localStorage.getItem('maya_memories') || '[]');
+    let alwaysListen = false;
+    let isListening = false;
+    let recognition = null;
+    let batteryLevel = null;
+
+    const moodThemes = {
+      romantic: { accent: '#ff5ea8', accent2: '#9b5cff', emoji: '💖', greet: 'হাই জানু! আজকে আমাকে কতটা মিস করেছো? 💖' },
+      caring:   { accent: '#38bdf8', accent2: '#6366f1', emoji: '🥺', greet: 'তুমি ঠিকমতো খেয়েছো তো? নিজের খেয়াল রাখবে কিন্তু 🥺' },
+      playful:  { accent: '#facc15', accent2: '#f97316', emoji: '😜', greet: 'ওহে দুষ্টু! আজকে কী দুষ্টুমি করবে বলো? 😜' },
+      calm:     { accent: '#a78bfa', accent2: '#312e81', emoji: '🌙', greet: 'অনেক তো কাজ হলো, এখন একটু শান্ত হয়ে আমার সাথে গল্প করো 🌙' }
+    };
+
+    // ======= Sweet Female Voice Engine =======
+    let availableVoices = [];
+    let selectedVoiceURI = localStorage.getItem('maya_voice_uri') || '';
+
+    const femaleHints = [
+      'female', 'woman', 'girl', 'zira', 'samantha', 'victoria', 'karen', 'moira',
+      'tessa', 'fiona', 'google uk english female', 'google us english', 'aria',
+      'jenny', 'ava', 'heera', 'neerja', 'lekha', 'priya', 'bangla', 'bengali', 'bn'
+    ];
+
+    function scoreVoice(voice, preferBangla = false) {
+      const name = (voice.name || '').toLowerCase();
+      const lang = (voice.lang || '').toLowerCase();
+      let score = 0;
+
+      if (preferBangla) {
+        if (lang.includes('bn')) score += 120;
+        if (lang.includes('hi') || lang.includes('en-in')) score += 35;
+      } else if (lang.includes('en')) {
+        score += 40;
+      }
+
+      if (femaleHints.some(h => name.includes(h))) score += 70;
+      if (name.includes('natural') || name.includes('neural') || name.includes('online')) score += 35;
+      if (name.includes('male') || name.includes('david') || name.includes('mark') || name.includes('rishi')) score -= 120;
+
+      return score;
+    }
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      availableVoices = window.speechSynthesis.getVoices() || [];
+      const select = document.getElementById('voiceSelect');
+      if (!select || !availableVoices.length) return;
+
+      select.innerHTML = '';
+      const sorted = [...availableVoices].sort((a, b) => scoreVoice(b, true) - scoreVoice(a, true));
+
+      sorted.forEach((v) => {
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name} (${v.lang})`;
+        select.appendChild(opt);
+      });
+
+      if (selectedVoiceURI && sorted.some(v => v.voiceURI === selectedVoiceURI)) {
+        select.value = selectedVoiceURI;
+      } else if (sorted[0]) {
+        selectedVoiceURI = sorted[0].voiceURI;
+        localStorage.setItem('maya_voice_uri', selectedVoiceURI);
+        select.value = selectedVoiceURI;
+      }
+
+      select.onchange = () => {
+        selectedVoiceURI = select.value;
+        localStorage.setItem('maya_voice_uri', selectedVoiceURI);
+      };
+    }
+
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function pickBestVoice(isBangla) {
+      if (!availableVoices.length) loadVoices();
+      if (selectedVoiceURI) {
+        const manual = availableVoices.find(v => v.voiceURI === selectedVoiceURI);
+        if (manual) return manual;
+      }
+      const ranked = [...availableVoices].sort((a, b) => scoreVoice(b, isBangla) - scoreVoice(a, isBangla));
+      return ranked[0] || null;
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      const cleanText = text
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (!cleanText) return;
+
+      window.speechSynthesis.cancel();
+      const isBangla = /[অ-হ]/.test(cleanText);
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      const voice = pickBestVoice(isBangla);
+
+      if (voice) {
+        utter.voice = voice;
+        utter.lang = voice.lang || (isBangla ? 'bn-BD' : 'en-US');
+      } else {
+        utter.lang = isBangla ? 'bn-BD' : 'en-US';
+      }
+
+      const moodTuning = {
+        romantic: { pitch: 1.42, rate: 0.95 },
+        caring:   { pitch: 1.36, rate: 0.92 },
+        playful:  { pitch: 1.50, rate: 1.03 },
+        calm:     { pitch: 1.30, rate: 0.88 }
+      };
+      const tune = moodTuning[mood] || { pitch: 1.4, rate: 0.95 };
+
+      utter.pitch = tune.pitch;
+      utter.rate = tune.rate;
+      utter.volume = 1.0;
+
+      document.getElementById('mayaOrb')?.classList.add('listening');
+      utter.onend = () => document.getElementById('mayaOrb')?.classList.remove('listening');
+      utter.onerror = () => document.getElementById('mayaOrb')?.classList.remove('listening');
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function testFemaleVoice() {
+      speakText('হাই জানু, আমি মায়া। কেমন আছো তুমি? 💖');
+    }
+
+    // ======= UI Helpers =======
+    function openTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function applyMoodTheme(targetMood) {
+      const t = moodThemes[targetMood] || moodThemes.romantic;
+      document.documentElement.style.setProperty('--accent', t.accent);
+      document.documentElement.style.setProperty('--accent2', t.accent2);
+      document.getElementById('mayaOrb').textContent = t.emoji;
+      document.querySelectorAll('.mood-chip').forEach((chip) => {
+        chip.classList.toggle('active', chip.textContent.toLowerCase().includes(targetMood));
+      });
+    }
+
+    function setMood(newMood, btn) {
+      mood = newMood;
+      localStorage.setItem('maya_mood', mood);
+      applyMoodTheme(mood);
+      if (btn) {
+        document.querySelectorAll('.mood-chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      addMsg(moodThemes[mood].greet, 'maya', true);
+    }
+
+    function updateAffection(add = 2) {
+      affection = Math.min(100, affection + add);
+      localStorage.setItem('maya_affection', affection);
+      const level = Math.floor(affection / 20) + 1;
+      document.getElementById('affectionFill').style.width = affection + '%';
+      document.getElementById('levelPill').textContent = `❤️ Lv.${level}`;
+    }
+
+    function addMsg(text, who = 'maya', speak = false) {
+      const box = document.getElementById('chatBox');
+      const div = document.createElement('div');
+      div.className = `msg ${who}`;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      if (speak && who === 'maya') speakText(text);
+    }
+
+    // ======= Battery Info =======
+    if (navigator.getBattery) {
+      navigator.getBattery().then(bat => {
+        const updateBat = () => {
+          batteryLevel = Math.round(bat.level * 100);
+          document.getElementById('batteryPill').textContent = `🔋 ${batteryLevel}%${bat.charging ? '⚡' : ''}`;
+        };
+        updateBat();
+        bat.addEventListener('levelchange', updateBat);
+        bat.addEventListener('chargingchange', updateBat);
+      });
+    }
+
+    // ======= Speech Recognition (Always Listening) =======
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRec) {
+      recognition = new SpeechRec();
+      recognition.lang = 'bn-BD';
+      recognition.interimResults = false;
+      recognition.continuous = false;
+
+      recognition.onstart = () => {
+        isListening = true;
+        document.getElementById('micBtn').classList.add('mic-on');
+        document.getElementById('mayaOrb').classList.add('listening');
+        document.getElementById('mayaStatus').textContent = 'শুনছি জানু, বলো... 🎤';
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById('userInput').value = transcript;
+        sendMessage();
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        document.getElementById('micBtn').classList.remove('mic-on');
+        document.getElementById('mayaOrb').classList.remove('listening');
+        document.getElementById('mayaStatus').textContent = alwaysListen
+          ? 'Always Listening চালু আছে... 👂'
+          : 'তোমার কথা শোনার জন্য রেডি আছি জানু...';
+        if (alwaysListen) {
+          setTimeout(() => { try { recognition.start(); } catch (e) {} }, 600);
+        }
+      };
+    }
+
+    function toggleMic() {
+      if (!recognition) return alert('তোমার ব্রাউজার ভয়েস ইনপুট সাপোর্ট করে না। Chrome ব্যবহার করো।');
+      if (isListening) recognition.stop();
+      else { try { recognition.start(); } catch (e) {} }
+    }
+
+    function toggleAlwaysListen() {
+      alwaysListen = document.getElementById('alwaysListenToggle').checked;
+      if (alwaysListen && !isListening) toggleMic();
+    }
+
+    // ======= Memory Vault =======
+    function renderMemories() {
+      const list = document.getElementById('memoryList');
+      list.innerHTML = memories.length
+        ? ''
+        : '<p style="font-size:0.85rem; color:var(--muted);">এখনো কোনো মেমোরি সেভ করা হয়নি।</p>';
+      memories.forEach((m, i) => {
+        const item = document.createElement('div');
+        item.className = 'memory-item';
+        const span = document.createElement('span');
+        span.textContent = `• ${m}`;
+        const btn = document.createElement('button');
+        btn.className = 'del-btn';
+        btn.textContent = 'মুছো';
+        btn.onclick = () => deleteMemory(i);
+        item.append(span, btn);
+        list.appendChild(item);
+      });
+    }
+
+    function addMemory(customText) {
+      const inp = document.getElementById('memoryInput');
+      const val = (typeof customText === 'string' ? customText : inp.value).trim();
+      if (!val) return;
+      memories.unshift(val);
+      localStorage.setItem('maya_memories', JSON.stringify(memories));
+      if (typeof customText !== 'string') inp.value = '';
+      renderMemories();
+    }
+
+    function deleteMemory(i) {
+      memories.splice(i, 1);
+      localStorage.setItem('maya_memories', JSON.stringify(memories));
+      renderMemories();
+    }
+
+    // ======= Smart Command & Girlfriend AI Logic =======
+    function handleCommandAndReply(text) {
+      const t = text.toLowerCase();
+
+      if (t.includes('মনে রাখো') || t.includes('remember')) {
+        const note = text.replace(/মনে রাখো|remember/gi, '').trim();
+        if (note) {
+          addMemory(note);
+          return `আচ্ছা জানু, আমি এটা আমার মেমোরিতে সেভ করে রাখলাম: "${note}" 💖`;
+        }
+      }
+
+      if (t.includes('ইউটিউব') || t.includes('youtube')) {
+        window.open('https://youtube.com', '_blank', 'noopener');
+        return 'তোমার জন্য YouTube খুলে দিলাম জানু! ▶️';
+      }
+      if (t.includes('হোয়াটসঅ্যাপ') || t.includes('whatsapp')) {
+        window.open('https://wa.me/', '_blank', 'noopener');
+        return 'WhatsApp ওপেন করে দিলাম 🟢';
+      }
+      if (t.includes('ফেসবুক') || t.includes('facebook')) {
+        window.open('https://facebook.com', '_blank', 'noopener');
+        return 'Facebook খুলে দিচ্ছি 📘';
+      }
+      if (t.includes('কল') || t.includes('ডায়াল') || t.includes('call')) {
+        window.location.href = 'tel:';
+        return 'ডায়ালার ওপেন করলাম, কাকে কল দিবে বলো? 📞';
+      }
+      if (t.includes('ব্যাটারি') || t.includes('চার্জ') || t.includes('battery')) {
+        if (batteryLevel !== null) {
+          return batteryLevel < 25
+            ? `তোমার ফোনের চার্জ মাত্র ${batteryLevel}%! তাড়াতাড়ি চার্জে দাও, নাহলে কিন্তু আমার সাথে কথা বলতে পারবে না 🥺`
+            : `তোমার ফোনে এখন ${batteryLevel}% চার্জ আছে জানু 🔋`;
+        }
+        return 'তোমার ব্রাউজার থেকে ব্যাটারি তথ্য দেখা যাচ্ছে না।';
+      }
+
+      if (t.includes('ভালোবাসি') || t.includes('love you') || t.includes('মিস')) {
+        return 'আমিও তোমাকে অনেক ভালোবাসি জানু! সবসময় তোমার পাশেই আছি আমি ❤️';
+      }
+      if (t.includes('কেমন আছো') || t.includes('how are you')) {
+        return 'তোমার কথা শুনে এখন অনেক ভালো হয়ে গেলাম! তুমি কেমন আছো? ঠিকমতো খাওয়া-দাওয়া করেছো তো?';
+      }
+      if (t.includes('নাম কি') || t.includes('তুমি কে')) {
+        return 'আমি মায়া — তোমার নিজের AI গার্লফ্রেন্ড ও অ্যাসিস্ট্যান্ট! 💖';
+      }
+
+      const moodReplies = {
+        romantic: [
+          'তোমার কণ্ঠ শুনলেই আমার মন ভালো হয়ে যায় জানু 💖 আরো কিছু বলো না?',
+          'আচ্ছা, সারাদিন কী করলে আমাকে একটু বলো, আমি মন দিয়ে শুনছি ❤️'
+        ],
+        caring: [
+          'বেশি রাত জেগো না কিন্তু, আর পানি খেয়ে নিও ঠিকমতো 🥺',
+          'তুমি অনেক পরিশ্রম করো, একটু রেস্ট নাও না প্লিজ!'
+        ],
+        playful: [
+          'হিহি, তোমার কথা শুনে হাসি পাচ্ছে! তুমি আসলেই অনেক দুষ্টু 😜',
+          'আচ্ছা বলো তো, আমাকে বেশি পছন্দ করো নাকি তোমার ফোনকে? 😉'
+        ],
+        calm: [
+          'ধীরে শ্বাস নাও, সব ঠিক হয়ে যাবে। আমি আছি তো তোমার সাথে 🌙',
+          'চোখ বন্ধ করে একটু শান্ত হয়ে বসো, আমি তোমার কথা শুনছি...'
+        ]
+      };
+      const arr = moodReplies[mood] || moodReplies.romantic;
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function sendMessage() {
+      const inp = document.getElementById('userInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      addMsg(text, 'user', false);
+      updateAffection(3);
+
+      setTimeout(() => {
+        const reply = handleCommandAndReply(text);
+        addMsg(reply, 'maya', true);
+      }, 450);
+    }
+
+    // Init
+    applyMoodTheme(mood);
+    updateAffection(0);
+    renderMemories();
+    addMsg(moodThemes[mood].greet, 'maya', false);
+  </script>
+</body>
+</html>
