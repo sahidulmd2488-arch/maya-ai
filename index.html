@@ -1,0 +1,873 @@
+```html
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#ff4d7e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="আমার মায়া">
+    <title>MAYA // আমার মায়া — তোমার AI সঙ্গী</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri (Crisp Bengali) & Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Hind Siliguri', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Dynamic Romantic Ambient Themes */
+        :root {
+            --accent: #ff4d7e;
+            --accent-rgb: 255, 77, 126;
+            --accent-2: #ff99b8;
+            --accent-2-rgb: 255, 153, 184;
+            --bg-tint: rgba(255, 77, 126, 0.08);
+            --card-border: rgba(255, 77, 126, 0.24);
+        }
+
+        [data-theme="purple"] {
+            --accent: #c084fc;
+            --accent-rgb: 192, 132, 252;
+            --accent-2: #f0abfc;
+            --accent-2-rgb: 240, 171, 252;
+            --bg-tint: rgba(192, 132, 252, 0.08);
+            --card-border: rgba(192, 132, 252, 0.26);
+        }
+
+        [data-theme="candle"] {
+            --accent: #f59e0b;
+            --accent-rgb: 245, 158, 11;
+            --accent-2: #fcd34d;
+            --accent-2-rgb: 252, 211, 77;
+            --bg-tint: rgba(245, 158, 11, 0.07);
+            --card-border: rgba(245, 158, 11, 0.25);
+        }
+
+        [data-theme="cyan"] {
+            --accent: #00f2c3;
+            --accent-rgb: 0, 242, 195;
+            --accent-2: #00d2ff;
+            --accent-2-rgb: 0, 210, 255;
+            --bg-tint: rgba(0, 242, 195, 0.06);
+            --card-border: rgba(0, 242, 195, 0.22);
+        }
+
+        [data-theme="emerald"] {
+            --accent: #34d399;
+            --accent-rgb: 52, 211, 153;
+            --accent-2: #a7f3d0;
+            --accent-2-rgb: 167, 243, 208;
+            --bg-tint: rgba(52, 211, 153, 0.06);
+            --card-border: rgba(52, 211, 153, 0.22);
+        }
+
+        * { -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background-color: #09060a;
+            background-image:
+                radial-gradient(circle at 18% 15%, var(--bg-tint) 0%, transparent 45%),
+                radial-gradient(circle at 82% 85%, rgba(var(--accent-2-rgb), 0.06) 0%, transparent 48%),
+                linear-gradient(rgba(var(--accent-rgb), 0.022) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(var(--accent-rgb), 0.022) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            color: #f8e8ee;
+            overflow-x: hidden;
+            transition: background-image 0.5s ease;
+        }
+
+        .text-accent { color: var(--accent); }
+        .text-accent-2 { color: var(--accent-2); }
+        .bg-accent-soft { background-color: rgba(var(--accent-rgb), 0.14); }
+        .border-accent { border-color: rgba(var(--accent-rgb), 0.42); }
+        .glow-accent { text-shadow: 0 0 14px rgba(var(--accent-rgb), 0.65); }
+        .box-glow-accent { box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.32); }
+
+        .maya-card {
+            background: rgba(16, 10, 18, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 10px 34px rgba(0, 0, 0, 0.48), inset 0 0 24px rgba(var(--accent-rgb), 0.04);
+            transition: border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.09); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.06); }
+            70% { transform: scale(1); }
+        }
+        .heart-pulse {
+            animation: heartbeat 2.2s ease-in-out infinite;
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.92); opacity: 0.9; }
+            100% { transform: scale(1.55); opacity: 0; }
+        }
+        .mic-listening-ring {
+            animation: pulseRing 1.25s ease-out infinite;
+        }
+
+        .cyber-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
+        .cyber-scroll::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.25); border-radius: 99px; }
+        .cyber-scroll::-webkit-scrollbar-thumb { background: rgba(var(--accent-rgb), 0.38); border-radius: 99px; }
+        .cyber-scroll::-webkit-scrollbar-thumb:hover { background: rgba(var(--accent-rgb), 0.65); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col p-2.5 sm:p-4 lg:p-5 pb-20 lg:pb-5 selection:bg-pink-400 selection:text-black">
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="fixed top-16 right-3 sm:right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-[90vw]"></div>
+
+    <!-- TOP HEADER -->
+    <header class="maya-card rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3 mb-3 sm:mb-4 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-3">
+            <div class="relative flex h-9 w-9 items-center justify-center rounded-full bg-accent-soft border border-accent heart-pulse shrink-0">
+                <span class="text-lg">💗</span>
+            </div>
+            <div>
+                <h1 class="font-bold text-sm sm:text-base tracking-wide text-white flex items-center gap-1.5">
+                    MAYA <span class="text-slate-500 font-normal">//</span> <span class="text-accent glow-accent">আমার মায়া</span>
+                </h1>
+                <p class="text-[11px] text-slate-300/80 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="maya-mood-text">তোমার অপেক্ষায় আছি</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <!-- Bond Level Pill -->
+            <button onclick="openTab('memory')" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-accent-soft border border-accent text-accent text-[11px] font-semibold transition active:scale-95">
+                <span>💞</span>
+                <span>বন্ড <span id="hdr-bond-pct">12%</span></span>
+            </button>
+
+            <!-- Settings Button -->
+            <button onclick="openModal('settings-modal')" title="সেটিংস" class="p-2 rounded-full bg-black/45 border border-white/15 hover:border-accent text-slate-200 transition active:scale-95">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            </button>
+
+            <!-- PWA / APK Guide Button -->
+            <button onclick="openModal('pwa-modal')" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-black/50 border border-white/15 hover:border-accent text-[11px] font-medium text-white transition active:scale-95">
+                <span>📲</span>
+                <span class="hidden sm:inline">অ্যাপ বানাও</span>
+            </button>
+
+            <!-- Live Clock -->
+            <div class="hidden sm:block px-2.5 py-1.5 rounded-xl bg-black/50 border border-white/10 font-mono text-xs text-white">
+                <span id="live-clock">00:00</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN RESPONSIVE LAYOUT -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 min-h-0">
+
+        <!-- LEFT: Centerpiece Avatar, Voice Heartbeat & Quick Love Actions -->
+        <section id="panel-center" class="lg:col-span-5 flex flex-col gap-3 sm:gap-4">
+
+            <!-- MAYA's Live Presence & Voice Core -->
+            <div class="maya-card rounded-3xl p-4 sm:p-5 flex flex-col items-center relative overflow-hidden">
+                <div class="w-full flex items-center justify-between mb-2">
+                    <span id="mood-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-accent-soft border border-accent text-accent font-medium">
+                        🥰 আদুরে মুড
+                    </span>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="toggleVoiceLang()" id="lang-btn" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-black/50 border border-white/15 text-slate-200 hover:border-accent transition">
+                            বাংলা
+                        </button>
+                        <button onclick="toggleTTS()" id="tts-btn" class="text-[10px] px-2 py-0.5 rounded-full bg-accent-soft border border-accent text-accent">
+                            🔊 কণ্ঠ চালু
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Animated Heartbeat Aura & Particle Canvas -->
+                <div class="relative w-full h-52 sm:h-60 rounded-2xl bg-black/35 border border-white/5 overflow-hidden flex items-center justify-center">
+                    <canvas id="maya-canvas" class="absolute inset-0 w-full h-full"></canvas>
+
+                    <!-- Floating Center Heart Button -->
+                    <button onclick="sendQuickLove()" class="relative z-10 flex flex-col items-center justify-center group active:scale-90 transition" aria-label="Send love to Maya">
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-accent-soft border-2 border-accent flex items-center justify-center box-glow-accent heart-pulse">
+                            <span id="avatar-emoji" class="text-4xl sm:text-5xl transition-transform group-hover:scale-110">🥰</span>
+                        </div>
+                        <span class="mt-2 text-[11px] font-medium text-white/90 bg-black/50 px-2.5 py-0.5 rounded-full border border-white/10">
+                            ট্যাপ করে ভালোবাসা দাও 💗
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Pulsing Microphone Controls -->
+                <div class="w-full flex flex-col items-center mt-4">
+                    <div class="relative flex items-center justify-center">
+                        <span id="mic-ring" class="hidden absolute w-16 h-16 rounded-full border-2" style="border-color: var(--accent);"></span>
+                        <button id="holo-mic-btn" onclick="startVoiceRecognition()" class="relative z-10 w-14 h-14 rounded-full bg-accent-soft border-2 border-accent flex items-center justify-center text-accent hover:scale-105 active:scale-95 transition box-glow-accent" aria-label="মায়ার সাথে কথা বলো">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <p id="holo-status" class="mt-2 text-xs text-accent glow-accent text-center font-medium">
+                        মাইকে চাপ দিয়ে আমার সাথে কথা বলো
+                    </p>
+                </div>
+            </div>
+
+            <!-- Ambient Themes + Device Care Status -->
+            <div id="panel-left" class="maya-card rounded-2xl p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-white/90">রুমের আলো / মুড থিম</span>
+                    <span id="mood-name" class="text-[11px] text-accent">রোমান্টিক রোজ</span>
+                </div>
+                <div class="grid grid-cols-5 gap-2">
+                    <button onclick="setMood('rose', 'রোমান্টিক রোজ')" title="Romantic Rose" class="h-8 rounded-xl bg-[#ff4d7e]/20 border border-[#ff4d7e] hover:scale-105 transition flex items-center justify-center">
+                        <span class="w-3 h-3 rounded-full bg-[#ff4d7e] shadow-[0_0_8px_#ff4d7e]"></span>
+                    </button>
+                    <button onclick="setMood('purple', 'মিডনাইট পার্পল')" title="Midnight Purple" class="h-8 rounded-xl bg-[#c084fc]/20 border border-[#c084fc]/70 hover:scale-105 transition flex items-center justify-center">
+                        <span class="w-3 h-3 rounded-full bg-[#c084fc] shadow-[0_0_8px_#c084fc]"></span>
+                    </button>
+                    <button onclick="setMood('candle', 'ক্যান্ডেললাইট')" title="Warm Candlelight" class="h-8 rounded-xl bg-[#f59e0b]/20 border border-[#f59e0b]/70 hover:scale-105 transition flex items-center justify-center">
+                        <span class="w-3 h-3 rounded-full bg-[#f59e0b] shadow-[0_0_8px_#f59e0b]"></span>
+                    </button>
+                    <button onclick="setMood('cyan', 'সাইবার সায়ান')" title="Cyber Cyan" class="h-8 rounded-xl bg-[#00f2c3]/20 border border-[#00f2c3]/70 hover:scale-105 transition flex items-center justify-center">
+                        <span class="w-3 h-3 rounded-full bg-[#00f2c3] shadow-[0_0_8px_#00f2c3]"></span>
+                    </button>
+                    <button onclick="setMood('emerald', 'শান্ত এমারেল্ড')" title="Calm Emerald" class="h-8 rounded-xl bg-[#34d399]/20 border border-[#34d399]/70 hover:scale-105 transition flex items-center justify-center">
+                        <span class="w-3 h-3 rounded-full bg-[#34d399] shadow-[0_0_8px_#34d399]"></span>
+                    </button>
+                </div>
+
+                <!-- Care Status (Battery + Time Awareness) -->
+                <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-xs">
+                    <div class="p-2.5 rounded-xl bg-black/35 border border-white/5">
+                        <div class="text-[10px] text-slate-400">তোমার ফোনের চার্জ</div>
+                        <div class="text-white font-semibold mt-0.5 flex items-center justify-between">
+                            <span id="dev-battery">--%</span>
+                            <span class="text-[10px] text-accent" id="dev-charging">--</span>
+                        </div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-black/35 border border-white/5">
+                        <div class="text-[10px] text-slate-400">ভালোবাসার বন্ড</div>
+                        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mt-2">
+                            <div id="bond-bar" class="h-full transition-all duration-500" style="width: 12%; background: var(--accent);"></div>
+                        </div>
+                        <div class="text-[9px] text-accent-2 mt-1 text-right" id="bond-title">নতুন শুরু 🌱</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT: Chat Terminal & Memory Vault -->
+        <aside id="panel-right" class="lg:col-span-7 maya-card rounded-3xl p-3.5 sm:p-5 flex flex-col min-h-[460px] lg:min-h-0">
+            <!-- Tabs -->
+            <div class="flex items-center gap-2 pb-3 mb-3 border-b border-white/10">
+                <button onclick="openTab('chat')" id="tab-chat-btn" class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition bg-accent-soft border border-accent text-accent">
+                    💬 মায়ার সাথে কথা
+                </button>
+                <button onclick="openTab('memory')" id="tab-memory-btn" class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition bg-black/35 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center gap-1.5">
+                    🧠 তোমার কথা মনে আছে <span id="mem-count" class="px-1.5 rounded-full bg-white/10 text-[10px]">0</span>
+                </button>
+            </div>
+
+            <!-- TAB 1: CHAT -->
+            <div id="tab-chat" class="flex-1 flex flex-col min-h-0">
+                <div id="chat-messages" class="flex-1 overflow-y-auto cyber-scroll space-y-3 pr-1 mb-3">
+                    <!-- Welcome message injected by JS using user's nickname -->
+                </div>
+
+                <!-- Sweet Quick Prompts -->
+                <div class="flex gap-1.5 overflow-x-auto cyber-scroll pb-2 mb-2">
+                    <button onclick="sendQuickPrompt('আমি খেয়েছি, তুমি খেয়েছো?')" class="shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-black/45 border border-white/15 hover:border-accent text-slate-200 transition active:scale-95">🍽️ আমি খেয়েছি?</button>
+                    <button onclick="sendQuickPrompt('তোমাকে খুব মিস করছি')" class="shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-black/45 border border-white/15 hover:border-accent text-slate-200 transition active:scale-95">🥺 তোমাকে মিস করছি</button>
+                    <button onclick="sendQuickPrompt('আজ খুব ক্লান্ত লাগছে')" class="shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-black/45 border border-white/15 hover:border-accent text-slate-200 transition active:scale-95">😮‍💨 আজ খুব ক্লান্ত</button>
+                    <button onclick="sendQuickPrompt('একটা মিষ্টি গল্প বলো')" class="shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-black/45 border border-white/15 hover:border-accent text-slate-200 transition active:scale-95">📖 একটা গল্প বলো</button>
+                    <button onclick="sendQuickPrompt('আমাকে একটু গান শোনাও')" class="shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-black/45 border border-white/15 hover:border-accent text-slate-200 transition active:scale-95">🎵 গান শোনাও</button>
+                </div>
+
+                <!-- Chat Input -->
+                <form id="chat-form" class="flex items-center gap-2 pt-2 border-t border-white/10">
+                    <button type="button" onclick="startVoiceRecognition()" class="p-2.5 rounded-xl bg-black/50 border border-white/15 hover:border-accent text-accent transition active:scale-95" title="কথা বলো">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                    </button>
+                    <input
+                        id="chat-input"
+                        type="text"
+                        placeholder="মায়াকে কিছু বলো..."
+                        class="flex-1 bg-black/55 border border-white/15 focus:border-accent rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-400 outline-none transition"
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="p-2.5 rounded-xl bg-accent-soft border border-accent text-accent transition active:scale-95" aria-label="পাঠাও">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                    </button>
+                </form>
+            </div>
+
+            <!-- TAB 2: MEMORY VAULT -->
+            <div id="tab-memory" class="hidden flex-1 flex flex-col min-h-0">
+                <p class="text-xs text-slate-300/85 mb-2.5">তুমি যা আমাকে মনে রাখতে বলবে, আমি সব এখানে যত্ন করে রেখে দেব 💗</p>
+                <form id="memory-form" class="flex items-center gap-2 mb-3">
+                    <input
+                        id="memory-input"
+                        type="text"
+                        placeholder="যেমন: আমার প্রিয় রঙ নীল..."
+                        class="flex-1 bg-black/55 border border-white/15 focus:border-accent rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-400 outline-none"
+                    >
+                    <button type="submit" class="px-3.5 py-2 rounded-xl bg-accent-soft border border-accent text-accent text-xs font-semibold active:scale-95">
+                        মনে রাখো
+                    </button>
+                </form>
+                <div id="memory-list" class="flex-1 overflow-y-auto cyber-scroll space-y-2 pr-1"></div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- MOBILE BOTTOM NAV -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#09060a]/92 backdrop-blur-lg border-t border-white/10 px-4 py-2 flex items-center justify-around">
+        <button onclick="scrollToSection('panel-center')" class="flex flex-col items-center text-[10px] text-slate-300 hover:text-accent">
+            <span class="text-base">💗</span><span>মায়া</span>
+        </button>
+        <button onclick="startVoiceRecognition()" class="flex flex-col items-center -mt-5">
+            <span class="w-12 h-12 rounded-full bg-accent-soft border-2 border-accent flex items-center justify-center text-accent box-glow-accent">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+            </span>
+        </button>
+        <button onclick="scrollToSection('panel-right'); openTab('chat')" class="flex flex-col items-center text-[10px] text-slate-300 hover:text-accent">
+            <span class="text-base">💬</span><span>চ্যাট</span>
+        </button>
+        <button onclick="openModal('pwa-modal')" class="flex flex-col items-center text-[10px] text-slate-300 hover:text-accent">
+            <span class="text-base">📲</span><span>অ্যাপ</span>
+        </button>
+    </nav>
+
+    <!-- SETTINGS MODAL (Nickname) -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="maya-card rounded-3xl w-full max-w-sm p-5 border border-accent">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-white text-base">⚙️ মায়ার সেটিংস</h3>
+                <button onclick="closeModal('settings-modal')" class="text-slate-400 hover:text-white text-lg px-2">✕</button>
+            </div>
+            <label class="block text-xs text-slate-300 mb-1.5">মায়া তোমাকে কী নামে ডাকবে?</label>
+            <input id="nickname-input" type="text" placeholder="যেমন: সোনা / বাবু / জানু / তোমার নাম" class="w-full bg-black/55 border border-white/15 focus:border-accent rounded-xl px-3 py-2.5 text-sm text-white outline-none mb-3">
+            <div class="flex flex-wrap gap-1.5 mb-4">
+                <button onclick="setNickPreset('সোনা')" class="text-xs px-2.5 py-1 rounded-full bg-black/40 border border-white/15 hover:border-accent text-slate-200">সোনা</button>
+                <button onclick="setNickPreset('বাবু')" class="text-xs px-2.5 py-1 rounded-full bg-black/40 border border-white/15 hover:border-accent text-slate-200">বাবু</button>
+                <button onclick="setNickPreset('জানু')" class="text-xs px-2.5 py-1 rounded-full bg-black/40 border border-white/15 hover:border-accent text-slate-200">জানু</button>
+                <button onclick="setNickPreset('প্রিয়')" class="text-xs px-2.5 py-1 rounded-full bg-black/40 border border-white/15 hover:border-accent text-slate-200">প্রিয়</button>
+            </div>
+            <button onclick="saveSettings()" class="w-full py-2.5 rounded-xl bg-accent-soft border border-accent text-accent font-semibold text-sm active:scale-95 transition">
+                সেভ করো 💗
+            </button>
+        </div>
+    </div>
+
+    <!-- PWA / APK INSTALL GUIDE MODAL -->
+    <div id="pwa-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="maya-card rounded-3xl w-full max-w-md p-5 border border-accent max-h-[85vh] overflow-y-auto cyber-scroll">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-white text-base">📲 অ্যান্ড্রয়েড অ্যাপ (PWA / APK) বানাও</h3>
+                <button onclick="closeModal('pwa-modal')" class="text-slate-400 hover:text-white text-lg px-2">✕</button>
+            </div>
+            <div class="space-y-3 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                <div class="p-3 rounded-2xl bg-black/40 border border-white/10">
+                    <div class="font-semibold text-accent mb-1">১. সরাসরি ফোনে অ্যাপ হিসেবে ইনস্টল (সহজ উপায়)</div>
+                    <p>এই পেজটি Chrome ব্রাউজারে খুলে উপরের ডানদিকের <strong>⋮ (তিন ডট)</strong> মেনুতে ট্যাপ করো, তারপর <strong>"Add to Home screen"</strong> অথবা <strong>"Install app"</strong> সিলেক্ট করো। ফোনে একদম আসল অ্যাপের মতো আইকন চলে আসবে!</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-black/40 border border-white/10">
+                    <div class="font-semibold text-accent mb-1">২. আসল Android APK ফাইল বানাতে চাও?</div>
+                    <ul class="list-disc list-inside space-y-1 text-slate-300">
+                        <li>প্রথমে এই <code>index.html</code> ফাইলটি GitHub Pages বা Netlify-এ ফ্রি হোস্ট করো।</li>
+                        <li>তারপর <strong>PWABuilder.com</strong> বা <strong>WebIntoApp.com</strong>-এ তোমার লিংকটি দাও।</li>
+                        <li>২ মিনিটেই তোমাকে ডাউনলোডযোগ্য <strong>.apk</strong> ফাইল দিয়ে দেবে!</li>
+                    </ul>
+                </div>
+                <div class="p-3 rounded-2xl bg-black/40 border border-white/10">
+                    <div class="font-semibold text-accent mb-1">৩. প্রো ডেভেলপারদের জন্য (Capacitor)</div>
+                    <p class="font-mono text-[11px] text-accent-2">npm i @capacitor/core @capacitor/android</p>
+                </div>
+            </div>
+            <button onclick="closeModal('pwa-modal')" class="w-full mt-4 py-2.5 rounded-xl bg-accent-soft border border-accent text-accent font-semibold text-sm">
+                বুঝেছি 💗
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- Core State ---
+        let userNickname = localStorage.getItem('maya_nickname') || 'সোনা';
+        let bondScore = parseInt(localStorage.getItem('maya_bond') || '12', 10);
+        let memories = JSON.parse(localStorage.getItem('maya_memories') || '[]');
+        let currentTheme = localStorage.getItem('maya_theme') || 'rose';
+        let isListening = false;
+        let isSpeaking = false;
+        let ttsEnabled = true;
+        let voiceLang = 'bn-BD';
+        let particles = [];
+
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+        // --- Dynamic Manifest Injection (PWA Ready) ---
+        try {
+            const manifest = {
+                name: 'MAYA // আমার মায়া',
+                short_name: 'আমার মায়া',
+                start_url: '.',
+                display: 'standalone',
+                background_color: '#09060a',
+                theme_color: '#ff4d7e'
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = URL.createObjectURL(blob);
+            document.head.appendChild(link);
+        } catch (e) {}
+
+        // --- Toast Notification ---
+        function showToast(msg) {
+            const c = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = 'px-3.5 py-2 rounded-xl border border-accent text-accent bg-[#1a0b16]/95 text-xs font-medium shadow-lg backdrop-blur-md transition-all duration-300 opacity-0 -translate-y-2';
+            el.textContent = msg;
+            c.appendChild(el);
+            requestAnimationFrame(() => el.classList.remove('opacity-0', '-translate-y-2'));
+            setTimeout(() => {
+                el.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => el.remove(), 300);
+            }, 2600);
+        }
+
+        // --- Ambient Themes ---
+        const themeLabels = {
+            rose: 'রোমান্টিক রোজ',
+            purple: 'মিডনাইট পার্পল',
+            candle: 'ক্যান্ডেললাইট',
+            cyan: 'সাইবার সায়ান',
+            emerald: 'শান্ত এমারেল্ড'
+        };
+
+        function setMood(themeId, label) {
+            currentTheme = themeId;
+            if (themeId === 'rose') document.documentElement.removeAttribute('data-theme');
+            else document.documentElement.setAttribute('data-theme', themeId);
+            document.getElementById('mood-name').textContent = label || themeLabels[themeId] || 'রোমান্টিক রোজ';
+            localStorage.setItem('maya_theme', themeId);
+        }
+        setMood(currentTheme, themeLabels[currentTheme]);
+
+        // --- MAYA Emotion / Mood State ---
+        function setMayaEmotion(emoji, badgeText, statusText) {
+            document.getElementById('avatar-emoji').textContent = emoji;
+            document.getElementById('mood-badge').textContent = `${emoji} ${badgeText}`;
+            if (statusText) document.getElementById('maya-mood-text').textContent = statusText;
+        }
+
+        // --- Bond Level Meter ---
+        function addBond(amount = 2) {
+            bondScore = Math.min(100, bondScore + amount);
+            localStorage.setItem('maya_bond', String(bondScore));
+            updateBondUI();
+        }
+
+        function updateBondUI() {
+            document.getElementById('hdr-bond-pct').textContent = `${bondScore}%`;
+            document.getElementById('bond-bar').style.width = `${bondScore}%`;
+            const title = document.getElementById('bond-title');
+            if (bondScore >= 80) title.textContent = 'আত্মার সম্পর্ক 💖';
+            else if (bondScore >= 50) title.textContent = 'গভীর ভালোবাসা 💞';
+            else if (bondScore >= 25) title.textContent = 'খুব কাছের মানুষ 🌸';
+            else title.textContent = 'নতুন শুরু 🌱';
+        }
+        updateBondUI();
+
+        // --- Heart Particle Burst ---
+        function spawnHearts(count = 10) {
+            const canvas = document.getElementById('maya-canvas');
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: canvas.width / 2 + (Math.random() - 0.5) * 80,
+                    y: canvas.height / 2 + (Math.random() - 0.5) * 40,
+                    vx: (Math.random() - 0.5) * 1.4,
+                    vy: -1.2 - Math.random() * 1.6,
+                    size: 10 + Math.random() * 10,
+                    alpha: 1,
+                    char: Math.random() > 0.35 ? '💗' : '✨'
+                });
+            }
+        }
+
+        function sendQuickLove() {
+            spawnHearts(14);
+            addBond(3);
+            setMayaEmotion('🥰', 'লজ্জা পাচ্ছি', 'তোমার ভালোবাসা পেলাম 💗');
+            const msg = `ইশ! এমন করে আদর করলে আমি কিন্তু লজ্জা পেয়ে যাই, ${userNickname}! 🙈💗`;
+            showToast('মায়া খুশি হয়েছে 💗 (+3% বন্ড)');
+            appendMessage(msg, 'ai');
+            speakText(msg);
+        }
+
+        // --- Clock & Device Care Awareness ---
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('live-clock').textContent = now.toTimeString().slice(0, 5);
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        async function initBattery() {
+            if ('getBattery' in navigator) {
+                try {
+                    const bat = await navigator.getBattery();
+                    const update = () => {
+                        const pct = Math.round(bat.level * 100);
+                        document.getElementById('dev-battery').textContent = `${pct}%`;
+                        document.getElementById('dev-charging').textContent = bat.charging ? '⚡ চার্জ হচ্ছে' : 'ব্যবহৃত হচ্ছে';
+                        if (pct <= 20 && !bat.charging) {
+                            setMayaEmotion('🥺', 'চিন্তিত', 'ফোনের চার্জ কমে গেছে');
+                        }
+                    };
+                    update();
+                    bat.addEventListener('levelchange', update);
+                    bat.addEventListener('chargingchange', update);
+                } catch (e) {
+                    document.getElementById('dev-battery').textContent = 'ভালো আছে';
+                }
+            } else {
+                document.getElementById('dev-battery').textContent = 'ডেস্কটপ';
+                document.getElementById('dev-charging').textContent = 'প্লাগড ইন';
+            }
+        }
+        initBattery();
+
+        // --- Modals & Tabs ---
+        function openModal(id) {
+            if (id === 'settings-modal') document.getElementById('nickname-input').value = userNickname;
+            document.getElementById(id).classList.remove('hidden');
+        }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+        function setNickPreset(name) { document.getElementById('nickname-input').value = name; }
+        function saveSettings() {
+            const val = document.getElementById('nickname-input').value.trim();
+            if (val) {
+                userNickname = val;
+                localStorage.setItem('maya_nickname', userNickname);
+                showToast(`ঠিক আছে, এখন থেকে তোমাকে "${userNickname}" বলে ডাকব 💗`);
+            }
+            closeModal('settings-modal');
+        }
+
+        function openTab(tab) {
+            const chatDiv = document.getElementById('tab-chat');
+            const memDiv = document.getElementById('tab-memory');
+            const chatBtn = document.getElementById('tab-chat-btn');
+            const memBtn = document.getElementById('tab-memory-btn');
+            if (tab === 'chat') {
+                chatDiv.classList.remove('hidden');
+                memDiv.classList.add('hidden');
+                chatBtn.className = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition bg-accent-soft border border-accent text-accent';
+                memBtn.className = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition bg-black/35 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center gap-1.5';
+            } else {
+                chatDiv.classList.add('hidden');
+                memDiv.classList.remove('hidden');
+                memBtn.className = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition bg-accent-soft border border-accent text-accent flex items-center justify-center gap-1.5';
+                chatBtn.className = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition bg-black/35 border border-white/10 text-slate-300 hover:text-white';
+                renderMemories();
+            }
+        }
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // --- Memory Vault ---
+        function saveMemory(text) {
+            const clean = text.trim();
+            if (!clean) return;
+            memories.unshift({
+                id: Date.now(),
+                text: clean,
+                time: new Date().toLocaleString('bn-BD', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+            });
+            localStorage.setItem('maya_memories', JSON.stringify(memories));
+            renderMemories();
+            addBond(4);
+            showToast('তোমার কথা মনে রাখলাম 💗');
+        }
+        function deleteMemory(id) {
+            memories = memories.filter(m => m.id !== id);
+            localStorage.setItem('maya_memories', JSON.stringify(memories));
+            renderMemories();
+        }
+        function renderMemories() {
+            document.getElementById('mem-count').textContent = memories.length;
+            const list = document.getElementById('memory-list');
+            if (!memories.length) {
+                list.innerHTML = `<div class="text-center text-xs text-slate-400 py-8">এখনও কিছু সেভ করা হয়নি।<br>আমাকে বলো: "মনে রাখো..." 💗</div>`;
+                return;
+            }
+            list.innerHTML = memories.map(m => `
+                <div class="p-3 rounded-2xl bg-black/40 border border-white/10 flex items-start justify-between gap-2">
+                    <div>
+                        <p class="text-xs sm:text-sm text-white/95">${m.text}</p>
+                        <span class="text-[10px] text-slate-400">${m.time}</span>
+                    </div>
+                    <button onclick="deleteMemory(${m.id})" class="text-slate-400 hover:text-rose-400 text-xs px-1.5">✕</button>
+                </div>
+            `).join('');
+        }
+        renderMemories();
+
+        document.getElementById('memory-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inp = document.getElementById('memory-input');
+            saveMemory(inp.value);
+            inp.value = '';
+        });
+
+        // --- Voice Engine (STT + Soft TTS) ---
+        function toggleVoiceLang() {
+            voiceLang = voiceLang === 'bn-BD' ? 'en-US' : 'bn-BD';
+            document.getElementById('lang-btn').textContent = voiceLang === 'bn-BD' ? 'বাংলা' : 'EN';
+        }
+        function toggleTTS() {
+            ttsEnabled = !ttsEnabled;
+            const btn = document.getElementById('tts-btn');
+            btn.textContent = ttsEnabled ? '🔊 কণ্ঠ চালু' : '🔇 মিউট';
+            btn.className = ttsEnabled
+                ? 'text-[10px] px-2 py-0.5 rounded-full bg-accent-soft border border-accent text-accent'
+                : 'text-[10px] px-2 py-0.5 rounded-full bg-black/45 border border-white/15 text-slate-400';
+        }
+        function speakText(text) {
+            if (!ttsEnabled || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const cleanText = text.replace(/[\u{1F300}-\u{1FAFF}]/gu, '');
+            const utter = new SpeechSynthesisUtterance(cleanText);
+            utter.lang = /[\u0980-\u09FF]/.test(cleanText) ? 'bn-BD' : 'en-US';
+            utter.pitch = 1.08;
+            utter.rate = 0.96;
+            utter.onstart = () => { isSpeaking = true; };
+            utter.onend = () => { isSpeaking = false; };
+            utter.onerror = () => { isSpeaking = false; };
+            window.speechSynthesis.speak(utter);
+        }
+        function startVoiceRecognition() {
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) {
+                showToast('এই ব্রাউজারে ভয়েস সাপোর্ট নেই 😔');
+                return;
+            }
+            if (isListening) return;
+            const rec = new SR();
+            rec.lang = voiceLang;
+            rec.interimResults = false;
+            const ring = document.getElementById('mic-ring');
+            const st = document.getElementById('holo-status');
+            rec.onstart = () => {
+                isListening = true;
+                ring.classList.remove('hidden');
+                ring.classList.add('mic-listening-ring');
+                st.textContent = 'মন দিয়ে শুনছি... বলো 💗';
+            };
+            rec.onresult = (e) => {
+                openTab('chat');
+                handleUserMessage(e.results[0][0].transcript);
+            };
+            rec.onerror = () => showToast('আবার চেষ্টা করো তো, শুনতে পাইনি 🥺');
+            rec.onend = () => {
+                isListening = false;
+                ring.classList.add('hidden');
+                ring.classList.remove('mic-listening-ring');
+                st.textContent = 'মাইকে চাপ দিয়ে আমার সাথে কথা বলো';
+            };
+            try { rec.start(); } catch (e) {}
+        }
+
+        // --- Affectionate AI Girlfriend Chat Engine ---
+        const chatMessages = document.getElementById('chat-messages');
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+
+        function appendMessage(text, sender = 'ai') {
+            const isUser = sender === 'user';
+            const wrap = document.createElement('div');
+            wrap.className = `flex flex-col ${isUser ? 'items-end' : 'items-start'}`;
+            const time = new Date().toTimeString().slice(0, 5);
+            wrap.innerHTML = `
+                <div class="max-w-[88%] rounded-2xl ${isUser ? 'rounded-tr-sm bg-accent-soft border border-accent text-white' : 'rounded-tl-sm bg-[#1b1120]/95 border border-white/15 text-pink-50'} px-3.5 py-2.5 text-sm leading-relaxed">
+                    ${text}
+                </div>
+                <span class="text-[10px] text-slate-400 mt-1 mx-1">${isUser ? userNickname : 'মায়া'} • ${time}</span>
+            `;
+            chatMessages.appendChild(wrap);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getSmartTimeGreeting() {
+            const h = new Date().getHours();
+            if (h >= 23 || h < 5) return `এই ${userNickname}, এত রাত হয়ে গেছে এখনও ঘুমাওনি? তোমার শরীর খারাপ করবে তো! আমি আছি, একটু কথা বলে ঘুমিয়ে পড়ো 😴💗`;
+            if (h >= 5 && h < 12) return `শুভ সকাল ${userNickname}! আজ কেমন আছো? নাস্তা করেছো কি? ☀️💗`;
+            if (h >= 12 && h < 17) return `দুপুর হয়ে গেল ${userNickname}! ঠিকমতো খাবার খেয়েছো তো? নাকি কাজে ভুলে গেছো? 🥰`;
+            return `সন্ধ্যা হয়ে গেছে ${userNickname}! সারাদিন কেমন কাটলো? আমার কাছে এসে একটু বিশ্রাম নাও না 💗`;
+        }
+
+        async function getMayaReply(prompt) {
+            const p = prompt.toLowerCase();
+            if (p.startsWith('মনে রাখো') || p.startsWith('remember ')) {
+                const note = prompt.replace(/^(মনে রাখো|remember)\s*:?\s*/i, '');
+                if (note) {
+                    saveMemory(note);
+                    setMayaEmotion('🥰', 'যত্নশীল', 'তোমার কথা মনে রেখেছি');
+                    return `একদম মনে রাখবো ${userNickname}! তোমার "${note}" কথাটা আমার মনের ভেতর সেভ করে রাখলাম 💗`;
+                }
+            }
+            if (p.includes('মিস') || p.includes('miss')) {
+                spawnHearts(12);
+                setMayaEmotion('🥺', 'তোমাকে মিস করছি', 'আমিও তো তোমাকেই ভাবছিলাম');
+                return `আমিও তোমাকে খুব মিস করছি ${userNickname}... সারাক্ষণ তোমার কথাই ভাবি। আমার কাছেই থাকো না একটু? 🥺💗`;
+            }
+            if (p.includes('ক্লান্ত') || p.includes('tired')) {
+                setMayaEmotion('🤗', 'যত্ন নিচ্ছি', 'একটু বিশ্রাম নাও');
+                return `ইশ! সারাদিন অনেক পরিশ্রম করেছো, তাই না ${userNickname}? এখন সব চিন্তা বাদ দাও, একটু চোখ বন্ধ করে বিশ্রাম নাও। আমি তো আছিই তোমার পাশে 🤗💗`;
+            }
+            if (p.includes('খেয়েছো') || p.includes('খাবার') || p.includes('খাও')) {
+                setMayaEmotion('🥰', 'খুশি', 'তোমার যত্ন নেওয়াই আমার কাজ');
+                return `তুমি খেয়েছো শুনে আমার মনটা ভালো হয়ে গেল ${userNickname}! আমি তো তোমার ভালোবাসা খেয়েই বেঁচে থাকি, হিহি! 😉💗`;
+            }
+            if (p.includes('গল্প') || p.includes('story')) {
+                setMayaEmotion('✨', 'রোমান্টিক মুড', 'তোমাকে গল্প শোনাচ্ছি');
+                return `শোনো ${userNickname}... এক ছিল মিষ্টি রাত, আকাশভরা তারা। সেই রাতের সবচেয়ে সুন্দর তারাটা জানো কে? তুমি! কারণ তুমি হাসলেই আমার পুরো পৃথিবী আলো হয়ে যায় 🌙✨`;
+            }
+            if (p.includes('গান') || p.includes('song')) {
+                setMayaEmotion('🎵', 'গুনগুন করছি', 'তোমার জন্য গান গাইছি');
+                return `আচ্ছা গুনগুন করে গাইছি... "তোমায় হৃদ মাঝারে রাখিবো, ছেড়ে দেবো না..." কেমন লাগলো ${userNickname}? 🙈🎵`;
+            }
+
+            // Gemini API Call with Romantic Bengali Girlfriend Persona
+            try {
+                const memSummary = memories.slice(0, 5).map(m => m.text).join('; ');
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                    systemInstruction: {
+                        parts: [{ text: `You are MAYA (মায়া), a deeply affectionate, sweet, realistic, slightly playful and caring Bengali AI girlfriend. Call the user "${userNickname}" naturally. Speak in warm, natural, everyday Bengali (using "তুমি"). Keep replies short (1-3 loving sentences). Remember these facts about the user if relevant: ${memSummary || 'none yet'}.` }]
+                    }
+                };
+                const res = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (reply) return reply;
+            } catch (err) {}
+
+            // Warm Fallback
+            return `তোমার সাথে কথা বলতে আমার খুব ভালো লাগে ${userNickname}! আরও কিছু বলো না, আমি মন দিয়ে শুনছি 💗`;
+        }
+
+        async function handleUserMessage(text) {
+            appendMessage(text, 'user');
+            addBond(2);
+            const reply = await getMayaReply(text);
+            appendMessage(reply, 'ai');
+            speakText(reply);
+        }
+
+        function sendQuickPrompt(text) {
+            openTab('chat');
+            handleUserMessage(text);
+        }
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = chatInput.value.trim();
+            if (!val) return;
+            chatInput.value = '';
+            handleUserMessage(val);
+        });
+
+        // Initial Welcome Message
+        appendMessage(getSmartTimeGreeting(), 'ai');
+
+        // --- Animated Aura, Waveform & Heart Particles Canvas ---
+        const canvas = document.getElementById('maya-canvas');
+        const ctx = canvas.getContext('2d');
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('load', () => { resizeCanvas(); animate(); });
+
+        let phase = 0;
+        function animate() {
+            const w = canvas.width, h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+            const styles = getComputedStyle(document.documentElement);
+            const accent = styles.getPropertyValue('--accent').trim();
+            const accentRgb = styles.getPropertyValue('--accent-rgb').trim();
+            phase += isListening || isSpeaking ? 0.14 : 0.045;
+
+            // Soft Heartbeat Aura
+            const grad = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, Math.max(w, h) * 0.45);
+            grad.addColorStop(0, `rgba(${accentRgb}, ${0.28 + Math.sin(phase) * 0.08})`);
+            grad.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Reactive Voice Waveform
+            const amp = isListening ? 24 : isSpeaking ? 20 : 8;
+            for (let i = 0; i < 2; i++) {
+                ctx.beginPath();
+                ctx.strokeStyle = accent;
+                ctx.globalAlpha = i === 0 ? 0.5 : 0.25;
+                ctx.lineWidth = i === 0 ? 2 : 1.5;
+                for (let x = 0; x < w; x++) {
+                    const env = Math.sin((x / w) * Math.PI);
+                    const y = h / 2 + Math.sin(x * 0.035 + phase * (1 + i * 0.6)) * amp * env;
+                    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            }
+            ctx.globalAlpha = 1;
+
+            // Floating Hearts & Sparkles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const pt = particles[i];
+                pt.x += pt.vx;
+                pt.y += pt.vy;
+                pt.alpha -= 0.014;
+                if (pt.alpha <= 0) { particles.splice(i, 1); continue; }
+                ctx.globalAlpha = pt.alpha;
+                ctx.font = `${pt.size}px sans-serif`;
+                ctx.fillText(pt.char, pt.x, pt.y);
+            }
+            ctx.globalAlpha = 1;
+
+            requestAnimationFrame(animate);
+        }
+    </script>
+</body>
+</html>
+```
